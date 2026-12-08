@@ -2,7 +2,7 @@
    SUPPENKÜCHE AALEN – Weihnachtsmarkt-Stand in Vogelperspektive
    Figur läuft zwischen den Stationen: schneiden → kochen → schöpfen → servieren → kassieren.
    Markttage, Ausbauten, Helfer (Idle) und Offline-Gewinn.
-   SuppenkuecheAalen.mount(container, { onGameOver(tagesumsatz) }) -> { destroy(), setPaused(v) }
+   SuppenkuecheAalen.mount(container, { dev }) -> { destroy(), setPaused(v) }
    ========================================================== */
 (function () {
   'use strict';
@@ -102,7 +102,7 @@
     opts = opts || {};
     const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
     const root = document.createElement('div'); root.className = 'sk-root';
-    // DEV-Modus (index.html?dev): alles frei einstellbar, nichts wird gespeichert oder in Ranglisten eingetragen
+    // DEV-Modus (index.html?dev): alles frei einstellbar, nichts wird gespeichert
     const DEV = !!opts.dev;
     root.innerHTML = '<canvas></canvas><div class="sk-ov" hidden><div class="sk-card"></div></div>' +
       (DEV ? '<button class="sk-dev" type="button">DEV ⏩ 1×</button>' : '');
@@ -703,7 +703,6 @@
       if (record) S.best = earned;
       sfx(record && earned > 0 ? 'record' : 'close');
       S.day++; S.run = null; save();
-      if (earned > 0 && typeof opts.onGameOver === 'function') { try { opts.onGameOver(Math.round(earned)); } catch (e) { console.error(e); } }
       card.innerHTML = `<h2>🌙 Markttag ${S.day - 1} vorbei</h2>
         <div class="sk-stats"><span>Umsatz heute</span><b>${fmtEur(earned)}${record ? ' 🏆' : ''}</b>
         <span>Bediente Gäste</span><b>${today.served}</b><span>Verpasste Gäste</span><b>${today.missed}</b>
@@ -770,7 +769,7 @@
         `<div class="sk-step"><button data-k="${key}" data-d="-1" ${val <= min ? 'disabled' : ''}>−</button><b>${val}</b><button data-k="${key}" data-d="1" ${val >= max ? 'disabled' : ''}>+</button></div>`;
       const render = () => {
         card.innerHTML = `<h2>🛠 DEV: Ausbauten</h2>
-          <p style="text-align:center;font-size:12px;margin-top:0">Nur zum Testen. Wird nicht gespeichert und nicht in die Rangliste eingetragen.</p>
+          <p style="text-align:center;font-size:12px;margin-top:0">Nur zum Testen. Wird nicht gespeichert.</p>
           <div class="sk-shop"><div class="sk-it"><div class="sk-ic">📅</div><div class="sk-tx"><b>Markttag</b><small>beeinflusst den Gästeandrang bis Tag 9</small></div>${stepper(S.day, 1, 99, 'day')}</div></div>
           <button class="sk-btn" data-a="next">▶ Tag ${S.day} starten</button>`;
         const list = card.querySelector('.sk-shop');
